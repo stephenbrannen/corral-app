@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corral Privacy</title>
+  <meta name="description" content="Learn about Corral’s Accessibility permission, local settings, software update checks, downloads, and optional donations.">
+  <link rel="canonical" href="https://corralapp.org/privacy.html">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="shell site-nav" aria-label="Main">
+      <a class="brand" href="index.html"><img src="icon.png" width="28" height="28" alt="">Corral</a>
+      <div class="nav-links">
+        <a href="support.html">Support</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+      </div>
+    </nav>
+  </header>
+
+<main class="shell page" id="main-content">
+  <h1>Privacy</h1>
+  <p class="lead">How Corral uses macOS Accessibility, where it keeps your settings, and when it connects to the web.</p>
+
+  <section aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility permission</h2>
+    <p>Corral uses macOS Accessibility to move and resize windows in other apps when you choose a layout. You can turn off this permission in <strong>System Settings → Privacy &amp; Security → Accessibility</strong>.</p>
+  </section>
+
+  <section aria-labelledby="settings">
+    <h2 id="settings">Your settings</h2>
+    <p>Corral saves your layouts, shortcuts, and preferences on your Mac in <code>~/Library/Application Support/Corral/config.json</code>. Corral has no account and includes no analytics or tracking.</p>
+  </section>
+
+  <section aria-labelledby="updates">
+    <h2 id="updates">Update checks and downloads</h2>
+    <p>Corral automatically checks <a href="https://corralapp.org/appcast.xml">the update feed on corralapp.org</a> for new versions. You can also choose <strong>Check for Updates…</strong> in its menu. App downloads are hosted on <a href="https://github.com/stephenbrannen/corral-app/releases">GitHub Releases</a>.</p>
+  </section>
+
+  <section aria-labelledby="donations">
+    <h2 id="donations">Donations</h2>
+    <p>The optional donation buttons in Corral’s About window and Settings, and the links on the <a href="support.html#donations">Support page</a>, open Stripe Checkout in your browser. Stripe handles the payment.</p>
+  </section>
+
+  <section aria-labelledby="questions">
+    <h2 id="questions">Questions</h2>
+    <p>If you have a privacy question about Corral, email me at <a href="mailto:stephen@corralapp.org">stephen@corralapp.org</a>.</p>
+  </section>
+</main>
+
+  <footer class="shell site-footer">
+    <nav aria-label="Footer">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:stephen@corralapp.org">stephen@corralapp.org</a>
+    </nav>
+    <p>© 2026 Stephen Brannen</p>
+  </footer>
+</body>
+</html>
