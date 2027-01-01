@@ -1,7 +1,7 @@
 // Copies the published site into _site/. CI checks that folder and deploys that same folder, so
 // what passes the checks is exactly what goes live.
 //
-// Only web files that git tracks are published, outside .github/, scripts/ and node_modules/. So
+// Only web files that git tracks are published, outside scripts/, node_modules/ and dot folders. So
 // notes in Markdown, tooling and package files stay off the site. Add an extension here before using a new kind of file on a page; the check then catches
 // any page that links to a file this leaves out.
 import { execFileSync } from "node:child_process";
@@ -12,7 +12,8 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "_site");
 const published = new Set([".html", ".css", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico", ".xml", ".txt"]);
-const tooling = /^(\.github|scripts|node_modules)\//;
+// Pages never serves a path that starts with a dot, so publishing one would only hide a broken link.
+const tooling = /^(scripts|node_modules)\/|(^|\/)\./;
 
 const files = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" })
   .split("\0")
