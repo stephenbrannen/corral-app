@@ -100,4 +100,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .wide.narrow img { max-width: 263px; margin: 0 auto; border-radius: 10px; }
 
 /* Long paths such as ~/Library/Application Support/Corral must wrap on small screens. */
-.page code { overflow-wrap: anywhere; }
+main.page code { overflow-wrap: anywhere; }
+
+/* The Settings captures have no window shadow, so in light mode they blend into the white page. */
+@media (prefers-color-scheme: light) {
+  .screens img { filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--text) 20%, transparent)); }
+}
