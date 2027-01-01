@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Corral Privacy Policy</title>
 <meta name="description" content="What Corral uses, stores and sends: the Accessibility permission, local settings, update checks and optional donations.">
 <link rel="canonical" href="https://corralapp.org/privacy.html">
@@ -22,16 +23,22 @@
   <h1>Privacy Policy</h1>
   <p class="updated">Last updated December 31, 2026</p>
 
-  <p>Corral does not collect or share any personal data. It moves windows on your Mac, and its only network request is the check for updates.</p>
+  <p>Corral does not collect or share any personal data. It moves windows on your Mac, and it only goes online to check for and download updates.</p>
 
   <h2>What Corral uses</h2>
   <p>Corral uses the macOS Accessibility permission to find the front window and move or resize it when you choose a layout. It does not read what is inside your windows. You can turn the permission off in <strong>System Settings › Privacy &amp; Security › Accessibility</strong>.</p>
 
   <h2>What Corral stores</h2>
-  <p>Corral saves your layouts, grid size and other settings in <code>~/Library/Application Support/Corral/config.json</code>. Your keyboard shortcuts and update settings are saved in Corral's macOS preferences. All of this stays on your Mac until you delete it.</p>
+  <p>Corral saves your layouts, grid size and other settings in <code>~/Library/Application Support/Corral/config.json</code>. Your keyboard shortcuts and update settings are saved in Corral's macOS preferences. The update checker also keeps a small download cache. All of this stays on your Mac until you delete it.</p>
 
   <h2 id="deleting">Deleting your data</h2>
-  <p>To remove everything Corral stores, quit Corral and delete it from Applications. Then delete the <code>~/Library/Application Support/Corral</code> folder and the <code>~/Library/Preferences/com.brannen.corral.plist</code> file. You can also remove Corral from the Accessibility list in System Settings.</p>
+  <p>To remove everything Corral stores, quit Corral and delete it from Applications. Then delete these:</p>
+  <ul>
+    <li>the <code>~/Library/Application Support/Corral</code> folder</li>
+    <li>the <code>~/Library/Preferences/com.brannen.corral.plist</code> file</li>
+    <li>the <code>com.brannen.corral</code> folders in <code>~/Library/Caches</code> and <code>~/Library/HTTPStorages</code></li>
+  </ul>
+  <p>You can also remove Corral from the Accessibility list in System Settings.</p>
 
   <h2>What Corral sends</h2>
   <p>Corral checks <a href="https://corralapp.org/appcast.xml">its update feed on corralapp.org</a> for new versions, automatically unless you turn that off in Settings › General. Updates and the app itself download from <a href="https://github.com/stephenbrannen/corral-app/releases">GitHub Releases</a>. Corral has no accounts, analytics, tracking or advertising.</p>
