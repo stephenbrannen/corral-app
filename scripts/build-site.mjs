@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "_site");
-const published = new Set([".html", ".css", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico", ".xml", ".txt"]);
+const published = new Set([".html", ".css", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico", ".mp4", ".webm", ".xml", ".txt"]);
 // Pages never serves a path that starts with a dot, so publishing one would only hide a broken link.
 const tooling = /^(scripts|node_modules)\/|(^|\/)\./;
 

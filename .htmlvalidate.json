@@ -3,6 +3,13 @@
     "html-validate:recommended"
   ],
   "rules": {
-    "no-inline-style": "error"
+    "no-inline-style": "error",
+    "no-autoplay": "off",
+    "aria-label-misuse": [
+      "error",
+      {
+        "allowAnyNamable": true
+      }
+    ]
   }
 }

@@ -4,7 +4,7 @@
 // Each site sets "site" in package.json: "domain" (what CNAME must say) and, if the site hosts a
 // Sparkle update feed, "feed" (its file name).
 //
-// * Every local href, src and srcset points at a file that ships, and every #fragment at an id.
+// * Every local href, src, srcset and poster points at a file that ships, and every #fragment at an id.
 // * Each <picture> pairs a "-light" image with its "-dark" twin, so each colour scheme gets its own.
 // * CNAME names the domain. GitHub Pages serves the site there.
 // * The feed, if any, parses and lists releases with a download. Installed copies of the app read
@@ -38,7 +38,7 @@ const htmlOf = new Map(pages.map((page) => [page, read(page).replace(/<!--[\s\S]
 const idsOf = new Map(pages.map((page) => [page, new Set([...htmlOf.get(page).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
 
 for (const [page, html] of htmlOf) {
-  const references = [...html.matchAll(/\s(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
+  const references = [...html.matchAll(/\s(?:href|src|poster)="([^"]*)"/g)].map((m) => m[1]);
   for (const srcset of html.matchAll(/\ssrcset="([^"]*)"/g)) {
     if (srcset[1].startsWith("data:")) continue;
     references.push(...srcset[1].split(",").map((candidate) => candidate.trim().split(/\s+/)[0]));
