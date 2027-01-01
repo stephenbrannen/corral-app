@@ -41,6 +41,10 @@ a:hover { text-decoration-thickness: .13em; }
 a:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; border-radius: 3px; }
 
 img { display: block; max-width: 100%; }
+/* Each screenshot sits in a <picture> that swaps light and dark captures; let the img lay out as the direct child. */
+picture { display: contents; }
+/* With the picture flattened, <source> would otherwise take a grid cell of its own. */
+picture source { display: none; }
 h1, h2 { line-height: 1.12; letter-spacing: -.024em; }
 
 .shell {
@@ -149,11 +153,29 @@ h1, h2 { line-height: 1.12; letter-spacing: -.024em; }
 .layout img {
   width: 100%;
   height: auto;
-  aspect-ratio: 620 / 603;
+  aspect-ratio: 620 / 608;
   object-fit: contain;
   object-position: top center;
   filter: drop-shadow(var(--image-shadow));
 }
+
+.grid-feature {
+  display: grid;
+  gap: 19px;
+  margin: 0 0 28px;
+  border-radius: 16px;
+  background: var(--panel);
+  padding: clamp(14px, 2.5vw, 24px);
+}
+
+.grid-feature img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(var(--image-shadow));
+}
+
+.grid-feature h2 { margin: 0 0 8px; font-size: 24px; }
+.grid-feature p { margin: 0; color: var(--muted); max-width: 560px; }
 
 .layout h2, .menu-feature h2 {
   margin: 0 0 8px;
@@ -164,7 +186,7 @@ h1, h2 { line-height: 1.12; letter-spacing: -.024em; }
 
 .menu-feature {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 233px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 263px);
   gap: clamp(24px, 7vw, 84px);
   align-items: center;
   padding: clamp(24px, 6vw, 58px);
@@ -175,10 +197,9 @@ h1, h2 { line-height: 1.12; letter-spacing: -.024em; }
 .menu-feature p { margin-bottom: 14px; max-width: 440px; }
 
 .menu-feature img {
-  width: min(100%, 233px);
+  width: min(100%, 263px);
   height: auto;
-  border-radius: 11px;
-  box-shadow: var(--image-shadow);
+  filter: drop-shadow(var(--image-shadow));
   justify-self: center;
 }
 
@@ -228,6 +249,7 @@ h1, h2 { line-height: 1.12; letter-spacing: -.024em; }
   .hero { padding-top: 35px; }
   .hero img { width: 108px; height: 108px; }
   .layouts { grid-template-columns: 1fr; gap: 16px; margin: 39px 0 16px; }
+  .grid-feature { margin-bottom: 16px; }
   .layout img { aspect-ratio: auto; }
   .menu-feature { grid-template-columns: 1fr; }
   .site-footer { margin-top: 36px; }

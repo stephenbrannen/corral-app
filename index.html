@@ -43,20 +43,37 @@
 
   <section class="layouts" aria-label="Window layouts">
     <figure class="layout">
-      <img src="feature-defaults.png" width="620" height="548" alt="Corral’s Shortcuts settings with built-in layouts and keyboard shortcuts">
+      <picture>
+        <source srcset="feature-shortcuts-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="feature-shortcuts-light.png" width="620" height="548" alt="Corral’s Shortcuts settings with built-in layouts and keyboard shortcuts">
+      </picture>
       <figcaption>
         <h2>Ready-to-use layouts</h2>
-        <p>Start with eleven layouts and familiar keyboard shortcuts for halves, thirds, and more.</p>
+        <p>Start with eleven layouts and familiar keyboard shortcuts for halves, thirds, and more. Add your own with the plus button.</p>
       </figcaption>
     </figure>
     <figure class="layout">
-      <img src="feature-custom.png" width="620" height="603" alt="A custom region being drawn on Corral’s layout grid">
+      <picture>
+        <source srcset="feature-general-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="feature-general-light.png" width="480" height="608" alt="Corral’s General settings with drag-to-snap turned on and an undo shortcut">
+      </picture>
       <figcaption>
-        <h2>Draw your own regions</h2>
-        <p>Draw a region on the grid or fine-tune it with fractions. Your shortcuts stay the same when you resize the grid.</p>
+        <h2>Drag to snap</h2>
+        <p>Drag a window to the left, right, or top edge of the screen to snap it. Press ⌃⌥Z to undo the last snap.</p>
       </figcaption>
     </figure>
   </section>
+
+  <figure class="grid-feature">
+    <picture>
+      <source srcset="feature-grid-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="feature-grid-light.png" width="999" height="576" alt="Corral’s Snap to Grid overlay with a region selected across the top left of the grid" loading="lazy">
+    </picture>
+    <figcaption>
+      <h2>Draw any region</h2>
+      <p>Press ⌃⌥Space and drag across the grid to place the front window exactly where you want it.</p>
+    </figcaption>
+  </figure>
 
   <section class="menu-feature" aria-labelledby="menu-title">
     <div>
@@ -64,7 +81,10 @@
       <p>Every enabled layout, including your own, is one click away. Each menu item shows the region it uses and the shortcut you’ve assigned.</p>
       <a href="support.html">Get help with Corral</a>
     </div>
-    <img src="feature-menubar.png" width="233" height="357" alt="Corral menu showing layout previews and their keyboard shortcuts" loading="lazy">
+    <picture>
+      <source srcset="feature-menu-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="feature-menu-light.png" width="263" height="560" alt="Corral menu showing layout previews and their keyboard shortcuts" loading="lazy">
+    </picture>
   </section>
 </main>
 
