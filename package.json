@@ -1,0 +1,16 @@
+{
+  "name": "corralapp-site",
+  "private": true,
+  "description": "Static site for corralapp.org. Tooling here only lints and checks; the site itself has no build step.",
+  "scripts": {
+    "lint": "npm run lint:html && npm run lint:css && npm run check",
+    "lint:html": "html-validate index.html support.html privacy.html",
+    "lint:css": "stylelint style.css",
+    "check": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "html-validate": "11.30.0",
+    "stylelint": "18.3.0",
+    "stylelint-config-recommended": "19.1.0"
+  }
+}
