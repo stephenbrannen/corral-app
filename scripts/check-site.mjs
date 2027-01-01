@@ -103,7 +103,7 @@ if (feed) {
 const css = read("style.css").replace(/\/\*[\s\S]*?\*\//g, "");
 const outsidePalette = css
   .replace(/(^|\n):root\s*\{[^}]*\}/, "")
-  .replace(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{[^}]*\}\s*\}/, "");
+  .replace(/@media\s*\(\s*prefers-color-scheme:\s*dark\s*\)\s*\{\s*:root\s*\{[^}]*\}\s*\}/, "");
 // Only declaration values can hold a colour; scanning selectors would flag ids like #feed.
 const values = [...outsidePalette.matchAll(/:\s*([^;{}]+)/g)].map((m) => m[1]).join(";");
 for (const colour of values.match(/#[0-9a-f]{3,8}\b(?![\w-])|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(|(?<![\w-])(?:white|black|red|blue|green|gray|grey|orange|navy)(?![\w-])/gi) ?? []) {

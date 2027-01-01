@@ -4,7 +4,7 @@
 # * build makes _site/ without installing any npm package, and uploads it.
 # * check downloads that folder and lints it. The lint tools come from npm, so they run in their
 #   own job and can't change the files that deploy.
-# * deploy publishes the folder from build, then compares every live file with it.
+# * deploy publishes the folder from build, then compares each live file (all but CNAME) with it.
 #
 # scripts/publish.sh in the Corral app repo pushes appcast.xml straight to main during a release.
 # That push runs through here too: a malformed feed is not deployed, and a failed run is the signal.
@@ -93,7 +93,7 @@ jobs:
           name: site
           path: _site
       # deploy-pages succeeds once GitHub accepts the upload, not once the site serves it. Compare
-      # every live file byte for byte, so a red run means the live site is wrong. The query string
+      # each live file byte for byte, so a red run means the live site is wrong. The query string
       # skips the CDN's 10-minute cache.
       - name: Confirm the live site serves this commit
         env:

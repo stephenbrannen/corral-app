@@ -1,8 +1,8 @@
 // Copies the published site into _site/. CI checks that folder and deploys that same folder, so
 // what passes the checks is exactly what goes live.
 //
-// Only web files that git tracks are published, so notes, tooling and config never leak onto the
-// site. Add an extension here before using a new kind of file on a page; the check then catches
+// Only web files that git tracks are published, outside .github/, scripts/ and node_modules/. So
+// notes in Markdown, tooling and package files stay off the site. Add an extension here before using a new kind of file on a page; the check then catches
 // any page that links to a file this leaves out.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, lstatSync, mkdirSync, rmSync } from "node:fs";
