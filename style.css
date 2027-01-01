@@ -96,7 +96,7 @@ footer {
 /* Keyboard users need to see where focus is; the browser default ring ignores the palette. */
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-/* The menu capture is a narrow, tall window; showing it at its own width keeps it sharp. */
+/* The menu capture is a narrow, tall window; capping it at its own width stops it being upscaled. */
 .wide.narrow img { max-width: 263px; margin: 0 auto; border-radius: 10px; }
 
 /* Long paths such as ~/Library/Application Support/Corral must wrap on small screens. */
