@@ -16,6 +16,8 @@ The website for Corral, a free window manager for the Mac. It is plain HTML and 
 3. Open a pull request. The `Lint and check` job must pass before it can merge.
 4. Merging to `main` deploys the site. The deploy job then checks that the live site serves the new files.
 
+Only committed web files are published: pages, CSS, images, XML, text and `CNAME`. To use a new kind of file, add its extension in `scripts/build-site.mjs`. The check fails if a page links to a file that isn't published.
+
 `style.css` starts with the stylesheet shared with bushelapp.org and swathapp.org, including the colour palette. Keep that part identical across the three sites, and add Corral-only rules in the section at the end.
 
 ## Files that must stay

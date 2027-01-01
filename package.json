@@ -5,8 +5,8 @@
   "scripts": {
     "build": "node scripts/build-site.mjs",
     "lint": "npm run lint:html && npm run lint:css && npm run check",
-    "lint:html": "html-validate \"*.html\"",
-    "lint:css": "stylelint style.css",
+    "lint:html": "html-validate \"_site/**/*.html\"",
+    "lint:css": "stylelint \"_site/**/*.css\"",
     "check": "node scripts/check-site.mjs"
   },
   "devDependencies": {
@@ -15,7 +15,7 @@
     "stylelint-config-recommended": "19.1.0"
   },
   "engines": {
-    "node": ">=24"
+    "node": "^24"
   },
   "site": {
     "domain": "corralapp.org",

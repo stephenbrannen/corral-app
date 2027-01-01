@@ -18,7 +18,12 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const site = join(root, "_site");
-const { domain, feed } = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).site;
+const config = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).site;
+if (!config?.domain) {
+  console.error('package.json needs "site": { "domain": "example.org" }, plus "feed" if the site hosts one.');
+  process.exit(1);
+}
+const { domain, feed } = config;
 const problems = [];
 
 if (!existsSync(site)) {
@@ -35,26 +40,37 @@ const idsOf = new Map(pages.map((page) => [page, new Set([...htmlOf.get(page).ma
 for (const [page, html] of htmlOf) {
   const references = [...html.matchAll(/\s(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
   for (const srcset of html.matchAll(/\ssrcset="([^"]*)"/g)) {
+    if (srcset[1].startsWith("data:")) continue;
     references.push(...srcset[1].split(",").map((candidate) => candidate.trim().split(/\s+/)[0]));
   }
   for (const reference of references) {
     if (/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(reference)) continue;
-    const decoded = decodeURI(reference);
+    let decoded;
+    try {
+      decoded = decodeURI(reference);
+    } catch {
+      problems.push(`${page}: "${reference}" is not a valid URL`);
+      continue;
+    }
     const path = decoded.split(/[?#]/)[0];
     const fragment = decoded.split("#")[1];
-    const target = path === "" ? page : normalize(join(dirname(page), path));
+    // "/x.png" starts at the site root; "x.png" starts at the page's own folder.
+    const target = path === "" ? page : normalize(path.startsWith("/") ? path.slice(1) : join(dirname(page), path));
     if (target.startsWith("..") || !existsSync(join(site, target))) {
       problems.push(`${page}: "${reference}" points at a file that isn't published`);
       continue;
     }
-    if (fragment && target.endsWith(".html") && !idsOf.get(target)?.has(fragment)) {
+    // "#top" always scrolls to the top of a page, with or without an id.
+    if (fragment && fragment !== "top" && target.endsWith(".html") && !idsOf.get(target)?.has(fragment)) {
       problems.push(`${page}: "${reference}" points at a missing id`);
     }
   }
 
-  for (const [, picture] of html.matchAll(/<picture>([\s\S]*?)<\/picture>/g)) {
-    const dark = picture.match(/<source[^>]*\ssrcset="([^"]+)"[^>]*media="\(prefers-color-scheme: dark\)"/)?.[1];
-    const light = picture.match(/<img[^>]*\ssrc="([^"]+)"/)?.[1];
+  for (const [, picture] of html.matchAll(/<picture\b[^>]*>([\s\S]*?)<\/picture>/g)) {
+    // Attribute order and spacing vary, so find the dark-mode <source> tag first, then its srcset.
+    const darkSource = [...picture.matchAll(/<source\b[^>]*>/g)].map((m) => m[0]).find((tag) => /media="\(\s*prefers-color-scheme:\s*dark\s*\)"/.test(tag));
+    const dark = darkSource?.match(/\ssrcset="([^"]+)"/)?.[1];
+    const light = picture.match(/<img\b[^>]*\ssrc="([^"]+)"/)?.[1];
     if (!dark || !light || !light.includes("-light.") || dark !== light.replace("-light.", "-dark.")) {
       problems.push(`${page}: <picture> must pair a "-light" <img> with its "-dark" <source>, found ${light} and ${dark}`);
     }
@@ -88,7 +104,9 @@ const css = read("style.css").replace(/\/\*[\s\S]*?\*\//g, "");
 const outsidePalette = css
   .replace(/(^|\n):root\s*\{[^}]*\}/, "")
   .replace(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{[^}]*\}\s*\}/, "");
-for (const colour of outsidePalette.match(/#[0-9a-f]{3,8}\b(?![\w-])|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(|(?<![\w-])(?:white|black|red|blue|green|gray|grey|orange|navy)(?![\w-])/gi) ?? []) {
+// Only declaration values can hold a colour; scanning selectors would flag ids like #feed.
+const values = [...outsidePalette.matchAll(/:\s*([^;{}]+)/g)].map((m) => m[1]).join(";");
+for (const colour of values.match(/#[0-9a-f]{3,8}\b(?![\w-])|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(|(?<![\w-])(?:white|black|red|blue|green|gray|grey|orange|navy)(?![\w-])/gi) ?? []) {
   problems.push(`style.css: "${colour}" is outside the palette; use a var(--…) colour`);
 }
 

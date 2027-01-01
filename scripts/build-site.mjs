@@ -1,23 +1,30 @@
 // Copies the published site into _site/. CI checks that folder and deploys that same folder, so
 // what passes the checks is exactly what goes live.
 //
-// The site is every file git tracks, minus the tooling below. Working from git means a new asset
-// type or folder (say images/*.svg) ships without anyone editing a list of file patterns.
+// Only web files that git tracks are published, so notes, tooling and config never leak onto the
+// site. Add an extension here before using a new kind of file on a page; the check then catches
+// any page that links to a file this leaves out.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, rmSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { copyFileSync, lstatSync, mkdirSync, rmSync } from "node:fs";
+import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "_site");
-const tooling = [/^\.github\//, /^scripts\//, /^\.[^/]+$/, /^package(-lock)?\.json$/, /^README\.md$/];
+const published = new Set([".html", ".css", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico", ".xml", ".txt"]);
+const tooling = /^(\.github|scripts|node_modules)\//;
 
 const files = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" })
   .split("\0")
-  .filter((file) => file && !tooling.some((pattern) => pattern.test(file)));
+  .filter((file) => (file === "CNAME" || published.has(extname(file).toLowerCase())) && !tooling.test(file));
 
 rmSync(out, { recursive: true, force: true });
 for (const file of files) {
+  // A symlink could publish any file on the build machine.
+  if (lstatSync(join(root, file)).isSymbolicLink()) {
+    console.error(`${file} is a symlink; publish a real file instead.`);
+    process.exit(1);
+  }
   mkdirSync(dirname(join(out, file)), { recursive: true });
   copyFileSync(join(root, file), join(out, file));
 }
