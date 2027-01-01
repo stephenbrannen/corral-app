@@ -3,83 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corral, a menu bar window manager for macOS</title>
-<style>
-  :root { color-scheme: light dark; }
-  body {
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    margin: 0; padding: 0 24px;
-    display: flex; flex-direction: column; align-items: center;
-    text-align: center;
-  }
-  main { max-width: 640px; padding: 64px 0; }
-  img.icon { width: 128px; height: 128px; }
-  h1 { font-size: 44px; margin: 24px 0 8px; }
-  .tagline { font-size: 20px; opacity: 0.7; margin: 0 0 32px; }
-  .download {
-    display: inline-block; padding: 12px 28px; border-radius: 10px;
-    background: #007aff; color: #fff; text-decoration: none; font-weight: 600;
-    font-size: 18px;
-  }
-  .req { font-size: 14px; opacity: 0.6; margin-top: 12px; }
-  .shots { margin: 64px 0 8px; }
-  .shot { margin: 56px 0; }
-  .shot img {
-    width: 100%; max-width: 560px; height: auto;
-    border-radius: 12px;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.28);
-  }
-  .shot.narrow img { max-width: 260px; box-shadow: 0 10px 30px rgba(0,0,0,0.24); }
-  .shot h3 { font-size: 24px; margin: 22px 0 4px; }
-  .shot p { opacity: 0.7; margin: 0 auto; max-width: 460px; }
-  .support { margin-top: 48px; }
-  .support a.tier { margin: 0 8px; }
-  .fineprint { font-size: 13px; opacity: 0.6; margin-top: 16px; }
-  footer { font-size: 13px; opacity: 0.5; margin-top: 56px; }
-  a { color: #007aff; }
-</style>
+<meta name="color-scheme" content="light dark">
+<title>Corral: a free window manager for your Mac</title>
+<meta name="description" content="Snap Mac windows into place with keyboard shortcuts, custom layouts, drag-to-snap, and a menu bar menu. Free for macOS 14 and later.">
+<link rel="canonical" href="https://corralapp.org/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Corral: a free window manager for your Mac">
+<meta property="og:description" content="Snap Mac windows into place with keyboard shortcuts, custom layouts, drag-to-snap, and a menu bar menu. Free for macOS 14 and later.">
+<meta property="og:url" content="https://corralapp.org/">
+<meta property="og:image" content="https://corralapp.org/icon.png">
+<meta property="og:image:alt" content="Corral's red barn app icon">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
+<nav>
+  <a class="brand" href="index.html"><img src="icon.png" alt="">Corral</a>
+  <div class="links">
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</nav>
+
 <main>
-  <img class="icon" src="icon.png" alt="Corral icon">
-  <h1>Corral</h1>
-  <p class="tagline">Snap your Mac windows into place, from the keyboard or the menu bar.</p>
+  <section class="hero">
+    <img class="icon" src="icon.png" alt="Corral icon">
+    <h1>Snap windows into place</h1>
+    <p class="tagline">Corral is a free menu bar window manager for your Mac. Move and resize windows from the keyboard, the menu bar, or by dragging them to the edge of the screen.</p>
+    <a class="badge" href="https://github.com/stephenbrannen/corral-app/releases/latest/download/Corral.dmg" download>Download for macOS</a>
+    <p class="requirement">Requires macOS 14 (Sonoma) or later. Free.</p>
+  </section>
 
-  <a class="download" href="https://github.com/stephenbrannen/corral-app/releases/latest/download/Corral.dmg" download>Download for macOS</a>
-  <p class="req">Requires macOS 14 (Sonoma) or later. Free.</p>
+  <section class="screens">
+    <picture>
+      <source srcset="feature-shortcuts-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="feature-shortcuts-light.png" width="620" height="548" alt="Corral's Shortcuts settings with built-in layouts and their keyboard shortcuts">
+    </picture>
+    <picture>
+      <source srcset="feature-general-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="feature-general-light.png" width="480" height="608" alt="Corral's General settings with drag-to-snap turned on and the undo shortcut">
+    </picture>
+  </section>
 
-  <section class="shots">
-    <div class="shot">
-      <img src="feature-defaults.png" alt="Corral's Shortcuts settings with built-in layouts and hotkeys">
-      <h3>Sensible defaults</h3>
-      <p>Eleven ready-to-use layouts with Magnet-style hotkeys, set up the moment you launch.</p>
+  <section class="features">
+    <div class="feature">
+      <h3>Ready-to-use layouts</h3>
+      <p>Eleven layouts for halves, thirds and more, each with a familiar keyboard shortcut, set up the moment you launch.</p>
     </div>
-    <div class="shot">
-      <img src="feature-custom.png" alt="Drawing a custom region on Corral's grid">
-      <h3>Infinite customization</h3>
-      <p>Draw any region on the grid or dial in exact fractions. Shortcuts aren't limited to presets, and they don't change when you resize the grid.</p>
+    <div class="feature">
+      <h3>Your own layouts</h3>
+      <p>Add a layout, draw its region on the grid or type an exact position and size, and give it a shortcut. Resizing the grid doesn't change it.</p>
     </div>
-    <div class="shot narrow">
-      <img src="feature-menubar.png" alt="Corral's menu bar menu listing every layout">
-      <h3>Always a click away</h3>
-      <p>Every layout lives in the menu bar too, so you never need to remember a shortcut.</p>
+    <div class="feature">
+      <h3>Drag to snap</h3>
+      <p>Drag a window to the left or right edge to fill that half, or to the top to maximize it. Turn it off in Settings if you prefer.</p>
+    </div>
+    <div class="feature">
+      <h3>Undo</h3>
+      <p>Snapped the wrong window? Press ⌃⌥Z to put it back where it was.</p>
+    </div>
+    <div class="feature">
+      <h3>More than one display</h3>
+      <p>Press a half shortcut again to move the window half a screen at a time, across all your displays.</p>
+    </div>
+    <div class="feature">
+      <h3>Leave some apps alone</h3>
+      <p>Add apps to the ignore list and Corral won't snap their windows.</p>
     </div>
   </section>
 
-  <div class="support">
-    <h2>Support</h2>
-    <p>Corral is free and fully functional. Donations are entirely optional, one-time,
-       and unlock nothing; they just support development. If it earns its keep, buy me a:</p>
-    <a class="tier" href="https://buy.stripe.com/3cI3cxfkH0WxfAI2aPf7i01">Coffee</a>
-    <a class="tier" href="https://buy.stripe.com/3cI00l1tR34Fago6r5f7i00">Beer</a>
-    <a class="tier" href="https://buy.stripe.com/5kQ8wR4G36gRewE7v9f7i02">Dinner</a>
-    <p class="fineprint">
-      Donations are voluntary and non-refundable. Questions or a problem with a payment?
-      Email <a href="mailto:stephen@corralapp.org">stephen@corralapp.org</a> and I'll make it right.
-    </p>
-  </div>
+  <section class="wide">
+    <picture>
+      <source srcset="feature-grid-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="feature-grid-light.webp" width="999" height="576" alt="Corral's Snap to Grid overlay with a region selected in the top left of the grid" loading="lazy">
+    </picture>
+    <p class="caption">Press ⌃⌥Space and drag across the grid to place the front window exactly where you want it.</p>
+  </section>
 
-  <footer>© 2026 Stephen Brannen · <a href="mailto:stephen@corralapp.org">stephen@corralapp.org</a></footer>
+  <section class="wide narrow">
+    <picture>
+      <source srcset="feature-menu-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="feature-menu-light.png" width="263" height="560" alt="Corral's menu listing every layout with its region and keyboard shortcut" loading="lazy">
+    </picture>
+    <p class="caption">Every enabled layout is also in the menu bar, with its region and shortcut.</p>
+  </section>
 </main>
+
+<footer>
+  <p><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:stephen@corralapp.org">stephen@corralapp.org</a></p>
+  <p>© 2026 Stephen Brannen</p>
+</footer>
 </body>
 </html>
