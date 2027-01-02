@@ -3,6 +3,20 @@
     <channel>
         <title>Corral</title>
         <item>
+            <title>1.1.1</title>
+            <pubDate>Fri, 01 Jan 2027 23:54:25 -0600</pubDate>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h2>Corral 1.1.1</h2>
+<ul>
+  <li>The Settings window stays the same width on every tab.</li>
+  <li>Custom shortcut names are limited to 20 characters so they always fit.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/stephenbrannen/corral-app/releases/download/v1.1.1/Corral-1.1.1.zip" length="3926658" type="application/octet-stream" sparkle:edSignature="VGiOCD7dU52JLPVCSiQe2Em/qQAV0eSsc4r/4bXnPsxiu1RFbXDkBwM03dybhKCLTv0faRXlc2blhfM0WeXrBA=="/>
+        </item>
+        <item>
             <title>1.1.0</title>
             <pubDate>Fri, 01 Jan 2027 23:02:13 -0600</pubDate>
             <sparkle:version>7</sparkle:version>
